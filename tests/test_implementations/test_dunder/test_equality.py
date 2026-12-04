@@ -45,6 +45,7 @@ def test_dunder_compare_returns_expected_value(dunder, lam, arg, expected):
     ]
     mock = _create_mock(FakeMock, "", expected_calls)
     actual = lam(mock)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert mock._events._assert_all_calls(mock)
 
@@ -65,5 +66,6 @@ def test_dunder_compare_raises_error(dunder, lam, arg):
     with pytest.raises(MockCreationError) as ex:
         lam(mock)
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert mock._events._assert_all_calls(mock)

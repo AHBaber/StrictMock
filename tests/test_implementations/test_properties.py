@@ -328,6 +328,7 @@ def test_properties_class_getter_returns_expected_value():
     mock = _create_mock_from_class("GetterClass", GetterClass, events)
 
     actual = mock.a  # type: ignore
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert events._assert_all_calls(mock)
 
@@ -344,4 +345,5 @@ def test_properties_class_setter_returns_expected_value():
     mock = _create_mock_from_class("GetterClass", GetterClass, events)
 
     mock.a = 17  # type: ignore
+
     assert events._assert_all_calls(mock)

@@ -68,6 +68,7 @@ class EventsAddActualBase:
     def test_returned_len(self):
         e = len(self.expected_rv)
         a = len(self._actual_rv)
+
         assert a == e, f"\nexpected: {e}\nactual  : {a}"
 
     def test_returned_value(self):
@@ -79,6 +80,7 @@ class EventsAddActualBase:
     def test_exception(self):
         expected = self.expected_output
         actual = self._actual_ex
+
         assert actual == expected, f"\nexpected: {expected}\nactual: {actual}"
 
 

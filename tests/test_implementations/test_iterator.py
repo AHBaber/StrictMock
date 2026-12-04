@@ -31,7 +31,7 @@ def test_expected_iter_returns_empty_list():
     ]
     actual = expected_iter([])
 
-    assert len(actual) == len(expected)
+    assert len(actual) == len(expected), f"\nexpected: {len(expected)}\nactual  : {len(actual)}"
     for i in range(len(expected)):
         a = actual[i]
         e = expected[i]
@@ -47,7 +47,7 @@ def test_expected_iter_returns_expected_values():
     ]
     actual = expected_iter([1, 2, 3])
 
-    assert len(actual) == len(expected)
+    assert len(actual) == len(expected), f"\nexpected: {len(expected)}\nactual  : {len(actual)}"
     for i in range(len(expected)):
         a = actual[i].as_str()
         e = expected[i].as_str()

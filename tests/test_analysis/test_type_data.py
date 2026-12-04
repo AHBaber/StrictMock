@@ -1,4 +1,3 @@
-import inspect
 from copy import deepcopy
 from typing import FrozenSet, Set, Union
 
@@ -9,18 +8,6 @@ from strict_mock.analysis import (CheckType, Empty, IValueEqual, Param,
                                   get_params)
 
 from .func_and_methods import *  # noqa: F403
-
-_p_or_k = inspect.Parameter.POSITIONAL_OR_KEYWORD
-
-
-@pytest.mark.parametrize("pl, p", [
-    (ParamList([Param("a", int)]), None),
-    (None, Param("a", int)),
-])
-def test_type_data_constructor_returns_expected(pl, p):
-    td = TypeData("ctor", CheckType(), pl, p)
-
-    assert type(td) is TypeData
 
 
 @pytest.mark.parametrize("t, rv, has_errors, expected", [
@@ -54,7 +41,7 @@ def test_type_data_check_return_value(t, rv, has_errors, expected):
     actual = td.check_return_value(rv)
     actual_errors = td.errors
 
-    assert actual == has_errors
+    assert actual == has_errors, f"\nexpected: {has_errors}\nactual  : {actual}"
     assert actual_errors == expected, f"\nexpected: {expected}\nactual  : {actual_errors}"
 
 
@@ -120,7 +107,7 @@ def test_type_data_check_types_has_errors(e1, e2, pl, args, kwargs):
     td = TypeData("ct2", CheckType(), ParamList(pl))
     a1 = td.check_types(*args, **kwargs)
 
-    assert a1 == td.has_errors
+    assert a1 == td.has_errors, f"\nexpected: {td.has_errors}\nactual  : {a1}"
 
 
 @pytest.mark.parametrize("e1, e2, pl, args, kwargs", params)
@@ -163,6 +150,7 @@ def test_type_data_repr_returns_expected_value(func, expected):
     pl = get_params(func)
     td = TypeData(func.__name__, CheckType(), pl)
     actual = repr(td)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -192,6 +180,7 @@ def test_type_data_values_passed_to_func(func, expected, args, kwargs, errors):
     pl = get_params(func)
     td = TypeData(func.__name__, CheckType(), pl)
     actual = td.check_types(*args, **kwargs)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert td.errors == errors, f"\nexpected: {errors}\nactual  : {td.errors}"
 
@@ -238,6 +227,7 @@ def test_type_data_adjust_params_returns_expected_value(expected, pl, e_args, e_
     td = TypeData("adjusted", CheckType(), ParamList(pl))
     td.adjust_params(*e_args, **e_kwargs)
     actual = td.check_types(*args, **kwargs)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -245,6 +235,7 @@ def test_type_data_as_fix_method_returns_expected_string():
     expected = 'fix: Expected("no_fix", a: int)'
     td = TypeData("no_fix", CheckType(), ParamList([Param("a", int)]))
     actual = td.as_fix_method()
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -252,4 +243,5 @@ def test_type_data_no_fix_returns_empty_string():
     expected = ""
     td = TypeData("no_fix", CheckType(), ParamList([Param("a", int)])).no_fix()
     actual = td.as_fix_method()
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"

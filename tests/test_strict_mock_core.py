@@ -21,9 +21,11 @@ def test_strict_mock_is_instance():
     class Spec:
         pass
 
-    mock = strict_mock(Spec, "DoesNothing", Events([]))
+    expected = Spec
+    mock = strict_mock(Spec, "IsInstance", Events([]))
+
     assert mock.assert_all_calls()
-    assert isinstance(mock, Spec)
+    assert isinstance(mock, expected), f"\nexpected: {expected}\nactual  : {type(mock).__mro__}"
 
 
 def test_no_spec_raises_error():
@@ -31,6 +33,7 @@ def test_no_spec_raises_error():
     with pytest.raises(MockCreationError) as ex:
         _ = strict_mock(None)  # type: ignore
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -42,6 +45,7 @@ def test_instance_spec_raises_error():
     with pytest.raises(MockCreationError) as ex:
         _ = strict_mock(SomeClass(), "NoSpec", [])  # type: ignore
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -54,6 +58,7 @@ def test_no_methods_raises_error():
     with pytest.raises(MockCreationError) as ex:
         mock.method_dne()
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert mock.assert_all_calls()
 
@@ -67,6 +72,7 @@ def test_no_properties_raises_error():
     with pytest.raises(MockCreationError) as ex:
         mock.prop_dne
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert mock.assert_all_calls()
 
@@ -80,6 +86,7 @@ def test_no_iter_raises_error():
     with pytest.raises(TypeError) as ex:
         next(mock)
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert mock.assert_all_calls()
 
@@ -94,6 +101,7 @@ def test_no_iter_for_raises_error():
         for m in mock:  # type: ignore
             pass
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert mock.assert_all_calls()
 
@@ -103,7 +111,7 @@ def test_no_cm_raises_error():
         pass
 
     expected = "'StrictMockNotCM' object does not support the context manager protocol"
-    if sys.version.startswith("3.14"):
+    if sys.version_info >= (3, 14):
         expected = ("'strict_mock.strict_mock.StrictMockNotCM' object does not "
                     "support the context manager protocol (missed __exit__ method)")
     mock = strict_mock(NotCM)
@@ -111,6 +119,7 @@ def test_no_cm_raises_error():
         with mock:
             pass
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert mock.assert_all_calls()
 
@@ -125,5 +134,6 @@ def test_unsupported_raises_error():
     with pytest.raises(MockCreationError) as ex:
         _ = copy(mock)
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert mock.assert_all_calls()

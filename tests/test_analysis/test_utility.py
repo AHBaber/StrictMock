@@ -9,12 +9,14 @@ from strict_mock.analysis.utility import (TypeIgnore, ValueIgnore, stringify,
 
 def test_value_ignore_copy_returns_self():
     actual = copy(ValueIgnore)
-    assert actual is ValueIgnore
+
+    assert actual is ValueIgnore, f"\nexpected: {ValueIgnore}\nactual  : {actual}"
 
 
 def test_value_ignore_deepcopy_returns_self():
     actual = deepcopy(ValueIgnore)
-    assert actual is ValueIgnore
+
+    assert actual is ValueIgnore, f"\nexpected: {ValueIgnore}\nactual  : {actual}"
 
 
 @pytest.mark.parametrize("input, expected", [

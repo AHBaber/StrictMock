@@ -63,6 +63,7 @@ def test_container_keyed_passes(dunder, type, arg, lam, expected):
     ]
     mock = _create_mock(type, f"Passes{dunder}", expected_calls)
     actual = lam(mock)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert mock.assert_all_calls()
 
@@ -82,6 +83,7 @@ def test_container_non_keyed_passes(dunder, type, lam, expected):
     ]
     mock = _create_mock(type, f"Passes{dunder}", expected_calls)
     actual = lam(mock)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert mock.assert_all_calls()
 
@@ -96,6 +98,7 @@ def test_container_delete_item_passes():
     ]
     mock = _create_mock(DelClass, "Passes__delitem__", expected_calls)
     del mock["a"]
+
     assert mock.assert_all_calls()
 
 
@@ -105,4 +108,5 @@ def test_container_setitem_passes():
     ]
     mock = _create_mock(ContainerMock, "Passes__setitem__", expected_calls)
     mock["a"] = 5
+
     assert mock.assert_all_calls()

@@ -49,6 +49,7 @@ class SomeClass:
 ])
 def test_param_repr_returns_expected_value(expected: str, p: Param):
     actual = repr(p)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -84,20 +85,22 @@ def test_param_repr_returns_expected_value(expected: str, p: Param):
 ])
 def test_param_as_param_returns_expected_value(expected: str, p: Param):
     actual = p.as_param()
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
-@pytest.mark.parametrize("p, is_positional, is_keyword, is_variadic", [
+@pytest.mark.parametrize("p, expected_is_positional, expected_is_keyword, expected_is_variadic", [
     (Param("a", int), True, True, False),
     (Param("a", bool, kind=_ip.POSITIONAL_ONLY), True, False, False),
     (Param("a", bool, kind=_ip.KEYWORD_ONLY), False, True, False),
     (Param("a", bool, kind=_ip.VAR_POSITIONAL), True, False, True),
     (Param("a", bool, kind=_ip.VAR_KEYWORD), False, True, True),
 ])
-def test_param_kinds(p, is_positional, is_keyword, is_variadic):
-    assert p.is_positional == is_positional
-    assert p.is_keyword == is_keyword
-    assert p.is_variadic == is_variadic
+def test_param_kinds(p, expected_is_positional, expected_is_keyword, expected_is_variadic):
+    assert p.is_positional == expected_is_positional, \
+        f"\nexpected: {expected_is_positional}\nactual  : {p.is_positional}"
+    assert p.is_keyword == expected_is_keyword, f"\nexpected: {expected_is_keyword}\nactual  : {p.is_keyword}"
+    assert p.is_variadic == expected_is_variadic, f"\nexpected: {expected_is_variadic}\nactual  : {p.is_variadic}"
 
 
 @pytest.mark.parametrize("expected, p1, p2", [
@@ -115,6 +118,7 @@ def test_param_kinds(p, is_positional, is_keyword, is_variadic):
 ])
 def test_param_eq_returns_expected_value(expected, p1, p2):
     actual = p1 == p2
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -124,4 +128,5 @@ def test_param_eq_returns_expected_value(expected, p1, p2):
 ])
 def test_param_ignore_eq_returns_expected_value(expected, p1, p2):
     actual = p1 == p2
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"

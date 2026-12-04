@@ -31,6 +31,7 @@ class TypeData:
         self.errors: List[str] = []
         self.results: ParamList = ParamList()
         self._no_fix: bool = False
+        self._return_required: Optional[str] = None
 
     def __repr__(self) -> str:
         ct = repr(self._check_type)
@@ -75,6 +76,33 @@ class TypeData:
         """
         self._no_fix = True
         return self
+
+    def require_return(self, reason: str, fix: str) -> "TypeData":
+        """Require the matching ``Expected`` to set a return with ``returns_value`` or ``returns_mock``.
+
+        Used when the caller consumes the result, such as ``with mock as ctx:``,
+        where a missing return would silently bind ``None``.
+
+        Args:
+            reason: Why a return is required; shown in the report.
+            fix: The suggested ``Expected(...)`` line, without the ``fix: `` label.
+
+        Returns:
+            self, to allow chaining at construction time.
+        """
+        self._return_required = f"{self.name}: {reason}\nfix: {fix}"
+        return self
+
+    def check_return_required(self, has_return: bool) -> bool:
+        """Record an error if a return is required but the matching ``Expected`` does not set one.
+
+        Returns:
+            ``True`` if an error was recorded, ``False`` otherwise.
+        """
+        if self._return_required is None or has_return:
+            return False
+        self.errors.extend(self._return_required.split("\n"))
+        return True
 
     def as_fix_method(self, prefix: str = "Expected", postfix: str = "") -> str:
         """Append and return a suggested ``Expected(...)`` fix string for the current call.

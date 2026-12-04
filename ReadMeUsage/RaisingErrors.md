@@ -15,3 +15,5 @@ there is mismatch, then it must rectified before the call to .raises_error() wil
 
 * [UnitTest Example](../tests/test_example_python_unittest/test_example_functions.py)
 * [PyTest Example](../tests/test_example_pytest/test_example_functions.py)
+* [UnitTest Error Example](../tests/test_example_python_unittest/test_example_functions_errors.py)
+* [PyTest Error Example](../tests/test_example_pytest/test_example_functions_errors.py)

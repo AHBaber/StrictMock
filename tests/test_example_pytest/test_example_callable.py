@@ -28,6 +28,7 @@ def test_callable_function_returns_value():
     ])
     mock = strict_mock(random_number, "RandomNumber", expected_calls)
     actual = [mock(), mock(), mock()]
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert mock.assert_all_calls()
 

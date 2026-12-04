@@ -12,6 +12,7 @@ def test_check_type_repr_returns_expected_value():
     expected = "CheckType()"
     ct = CheckType()
     actual = repr(ct)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -93,6 +94,7 @@ def test_check_type_repr_returns_expected_value():
 def test_check_type_return_expected(t, value, expected):
     ct = CheckType()
     actual = ct(t, value)
+
     assert actual == expected, f"\ntype : {t}\nvalue: {value}"
 
 
@@ -108,6 +110,7 @@ def test_check_type_raises_error(t, value, error_type, expected):
         ct = CheckType()
         ct(t, value)
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -182,6 +185,7 @@ def test_check_type_str_return_expected(t, value, expected):
     it = ImportedTypes()
     ct = it.check_type
     actual = ct(t, value)
+
     assert actual == expected, f"\ntype : {t}\nvalue: {value}"
 
 
@@ -194,6 +198,7 @@ def test_check_type_str_imported_return_expected(t, value, im, expected):
     it = ImportedTypes(im)
     ct = it.check_type
     actual = ct(t, value)
+
     assert actual == expected, f"\ntype : {t}\nvalue: {value}"
 
 
@@ -207,6 +212,7 @@ def test_check_type_str_concat_returns_expected(t, value, expected):
     it = ImportedTypes()
     ct = it.check_type
     actual = ct(t, value)
+
     assert actual == expected, f"\ntype : {t}\nvalue: {value}"
 
 
@@ -219,6 +225,7 @@ def test_check_type_unknown_type_raises_error():
     with pytest.raises(MockTypeError) as ex:
         ct("UnknownType", 1)
     actual = str(ex.value)
+
     assert expected == actual, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -228,6 +235,7 @@ def test_check_type_duplicate_type_raises_error():
         it = ImportedTypes(str)
         _ = it.check_type
     actual = str(ex.value)
+
     assert expected == actual, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -237,6 +245,7 @@ def test_check_type_unsafe_type_string_raises_error():
     with pytest.raises(MockTypeError) as ex:
         ct("int()", 1)
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -253,6 +262,7 @@ def test_check_type_exception_in_check_returns_false():
     expected = False
     ct = CheckType()
     actual = ct(RaisingType, 42)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -262,4 +272,5 @@ def test_check_type_import_type_no_name_does_not_modify_imported():
     keys_before = set(ct._imported.keys())
     ct.import_type(nameless)
     keys_after = set(ct._imported.keys())
-    assert keys_before == keys_after
+
+    assert keys_after == keys_before, f"\nexpected: {keys_before}\nactual  : {keys_after}"

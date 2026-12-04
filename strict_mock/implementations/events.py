@@ -124,6 +124,8 @@ class Events:
                 type_data.as_fix_method()
                 self._report_errors(mock)
             e = self._check_for_mock(mock, e, index)
+            if type_data.check_return_required(e._has_return()):
+                self._report_errors(mock)
             rv = e._get_return_value()
             if type_data.check_return_value(rv):
                 self._report_errors(mock)

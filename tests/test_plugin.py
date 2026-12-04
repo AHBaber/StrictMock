@@ -83,4 +83,7 @@ def test_plugin_cleanup_only_reports_unreported_mocks(pytester):
     result.stdout.fnmatch_lines([
         "*LeakedMock*",
     ])
-    assert "AssertedMock" not in result.stdout.str()
+    unexpected = "AssertedMock"
+    actual = result.stdout.str()
+
+    assert unexpected not in actual, f"\nunexpected: {unexpected}\nactual    : {actual}"

@@ -27,6 +27,7 @@ def test_callable_not_callable_raises_error():
     with pytest.raises(TypeError) as ex:
         mock()
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -82,6 +83,7 @@ def test_callable_function_wrong_types_raises_error():
     with pytest.raises(MockCallableError) as ex:
         _ = mock(5, "7")
     actual = str(ex.value)
+
     assert mock.assert_all_calls()
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 

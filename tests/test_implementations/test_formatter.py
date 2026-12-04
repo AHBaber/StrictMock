@@ -37,6 +37,7 @@ def test_default_formatter_report_no_data_returns_expected():
     a: List[Actual] = []
     formatter = DefaultFormatter()
     actual = formatter.report("Empty", e, a, [])
+
     assert actual == expected, f"\nexpected: '{expected}'\nactual  : '{actual}'"
 
 
@@ -54,6 +55,7 @@ def test_default_formatter_report_expected_only_returns_expected():
     a: List[Actual] = []
     formatter = DefaultFormatter()
     actual = formatter.report("ExpectedOnly", e, a, [])
+
     assert actual == expected, f"\nexpected: '{expected}'\nactual  : '{actual}'"
 
 
@@ -77,6 +79,7 @@ def test_default_formatter_report_actual_only_returns_expected():
         td.as_fix_method()
     formatter = DefaultFormatter()
     actual = formatter.report("ActualOnly", e, a, [td])
+
     assert actual == expected, f"\nexpected: '{expected}'\nactual  : '{actual}'"
 
 
@@ -97,6 +100,7 @@ def test_default_formatter_report_1_row_returns_expected():
     ]
     formatter = DefaultFormatter()
     actual = formatter.report("1Row", e, a, [None])
+
     assert actual == expected, f"\nexpected: '{expected}'\nactual  : '{actual}'"
 
 
@@ -123,6 +127,7 @@ def test_default_formatter_report_1_row_mismatch_returns_expected():
         td.as_fix_method()
     formatter = DefaultFormatter()
     actual = formatter.report("1Row", e, a, [td])
+
     assert actual == expected, f"\nexpected: '{expected}'\nactual  : '{actual}'"
 
 
@@ -148,4 +153,5 @@ def test_default_formatter_report_error_expected_returns_expected():
         td.as_fix_method()
     formatter = DefaultFormatter()
     actual = formatter.report("ErrorExpectedReport", e, a, [td])
+
     assert actual == expected, f"\nexpected: '{expected}'\nactual  : '{actual}'"

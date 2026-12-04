@@ -12,6 +12,8 @@ Example:
 
 * [UnitTest Example](../tests/test_example_python_unittest/test_example_module.py)
 * [PyTest Example](../tests/test_example_pytest/test_example_module.py)
+* [UnitTest Error Example](../tests/test_example_python_unittest/test_example_module_errors.py)
+* [PyTest Error Example](../tests/test_example_pytest/test_example_module_errors.py)
 
 Note: the args and kwargs for builtin functions may not properly represent the usage. Quite often, they have no typing
 information or don't even list the possible kwargs. In these cases, the lack of type info means the types will be
@@ -35,6 +37,8 @@ Example:
 
 * [UnitTest Example](../tests/test_example_python_unittest/test_example_module.py)
 * [PyTest Example](../tests/test_example_pytest/test_example_module.py)
+* [UnitTest Error Example](../tests/test_example_python_unittest/test_example_module_errors.py)
+* [PyTest Error Example](../tests/test_example_pytest/test_example_module_errors.py)
 
 Note: the args and kwargs for module classes may not properly represent the usage. Quite often, they have no typing
 information or don't even list the possible kwargs. In these cases, the lack of type info means the types will be

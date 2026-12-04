@@ -71,6 +71,7 @@ def test_methods_return_value_not_set_raises_error():
     with pytest.raises(MockMethodError) as ex:
         mock.method_called()  # type: ignore
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -85,6 +86,7 @@ def test_methods_has_default_value_returns_expected():
     mock = create_mock(Class, "MockHasDefault", expected_calls, {"method_called"})
 
     mock.method_called()  # type: ignore
+
     assert expected_calls._assert_all_calls(mock)
 
 
@@ -111,6 +113,7 @@ def test_methods_function_param_added_changed_raises_error():
     with pytest.raises(MockMethodError) as ex:
         mock.method1(12, 23)  # type: ignore
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -137,6 +140,7 @@ def test_methods_function_param_removed_changed_raises_error():
     with pytest.raises(MockMethodError) as ex:
         mock.method1(12)  # type: ignore
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -154,6 +158,7 @@ def test_methods_function_raises_error():
     with pytest.raises(ValueError) as ex:
         mock.method()  # type: ignore
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -182,6 +187,7 @@ def test_methods_function_invalid_raises_error():
     with pytest.raises(MockMethodError) as ex:
         mock.method("b")  # type: ignore
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -197,5 +203,6 @@ def test_methods_none_return():
     mock = create_mock(Class, "ReturnsNone", expected_calls, {"method"})
 
     actual = mock.method()  # type: ignore
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert expected_calls._assert_all_calls(mock)
