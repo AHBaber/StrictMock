@@ -19,6 +19,8 @@ For demonstrations see:
 
 * [UnitTest Example](../tests/test_example_python_unittest/test_example_return_values.py)
 * [PyTest Example](../tests/test_example_pytest/test_example_return_values.py)
+* [UnitTest Error Example](../tests/test_example_python_unittest/test_example_return_values_errors.py)
+* [PyTest Error Example](../tests/test_example_pytest/test_example_return_values_errors.py)
 
 Note: all arguments in the Expected() event must match what is actually passed in before a value is returned.
 
@@ -51,6 +53,8 @@ considered a code smell.
 
 * [UnitTest Example](../tests/test_example_python_unittest/test_example_return_values.py)
 * [PyTest Example](../tests/test_example_pytest/test_example_return_values.py)
+* [UnitTest Error Example](../tests/test_example_python_unittest/test_example_return_values_errors.py)
+* [PyTest Error Example](../tests/test_example_pytest/test_example_return_values_errors.py)
 
 #### No Return Specified or Any specified
 

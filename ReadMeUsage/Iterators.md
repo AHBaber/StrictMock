@@ -7,6 +7,8 @@ needs to be done is to set up the Expected events correctly.
 
 * [UnitTest Example](../tests/test_example_python_unittest/test_example_iterator.py)
 * [PyTest Example](../tests/test_example_pytest/test_example_iterator.py)
+* [UnitTest Error Example](../tests/test_example_python_unittest/test_example_iterator_errors.py)
+* [PyTest Error Example](../tests/test_example_pytest/test_example_iterator_errors.py)
 
 ### expected_iter()
 

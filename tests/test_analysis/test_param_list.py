@@ -111,6 +111,7 @@ def test_param_list_params_self_skipped():
     expected: List[Param] = []
     pl = ParamList([Param("self")])
     actual = pl.params()
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -127,12 +128,17 @@ def test_param_list_method_self_not_returned():
 
 
 def test_param_list_self_set_to_checked():
-    p = Param("self")
-    assert p.checked is False
+    expected_before = False
+    expected_after = True
 
+    p = Param("self")
+    actual_before = p.checked
     pl = ParamList()
     pl.append(p)
-    assert p.checked is True
+    actual_after = p.checked
+
+    assert actual_before is expected_before, f"\nexpected: {expected_before}\nactual  : {actual_before}"
+    assert actual_after is expected_after, f"\nexpected: {expected_after}\nactual  : {actual_after}"
 
 
 def test_param_list_remaining_are_unchecked():
@@ -143,6 +149,7 @@ def test_param_list_remaining_are_unchecked():
     ]
     pl = get_params(Class.method3)
     actual = pl.remaining()
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -185,6 +192,7 @@ def test_param_list_by_init_get_returns_expected():
 def test_param_list_return_value(expected: Param, f):
     pl = get_params(f)
     actual = pl.return_type
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -244,6 +252,7 @@ def test_param_list_as_fix_method_returns_expected_value(expected: str, rv: Opti
     pl = ParamList(p)
     pl.add_return_type(rv)
     actual = pl.as_fix_method("method")
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -265,6 +274,7 @@ def test_param_list_as_fix_method_returns_expected_value(expected: str, rv: Opti
 def test_param_list_repr_returns_expected_value(func, expected):
     pl = get_params(func)
     actual = repr(pl)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -275,6 +285,7 @@ def test_param_list_param_keys_returns_expected_value():
     }
     pl = get_params(function2d)
     actual = pl.param_keys()
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -302,6 +313,7 @@ def test_param_list_get_next_positional_returns_none(f, expected, offset):
     actual: Optional[Param] = None
     for i in range(offset + 1):
         actual = pl.get_next_positional()
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -328,4 +340,5 @@ def test_param_list_get_only_positional_returns_expected(f, expected, offset, us
         _ = pl.get_next_positional()
     for i in range(offset + 1):
         actual = pl.get_remaining_positional()
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"

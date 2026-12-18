@@ -23,16 +23,22 @@ Decorator
 
 * [UnitTest Example](../tests/test_example_python_unittest/test_example_properties_decorator.py)
 * [PyTest Example](../tests/test_example_pytest/test_example_properties_decorator.py)
+* [UnitTest Error Example](../tests/test_example_python_unittest/test_example_properties_decorator_errors.py)
+* [PyTest Error Example](../tests/test_example_pytest/test_example_properties_decorator_errors.py)
 
 Class Type Annotations
 
 * [UnitTest Example](../tests/test_example_python_unittest/test_example_properties_class.py)
 * [PyTest Example](../tests/test_example_pytest/test_example_properties_class.py)
+* [UnitTest Error Example](../tests/test_example_python_unittest/test_example_properties_class_errors.py)
+* [PyTest Error Example](../tests/test_example_pytest/test_example_properties_class_errors.py)
 
 Artificial
 
 * [UnitTest Example](../tests/test_example_python_unittest/test_example_properties_artificial.py)
 * [PyTest Example](../tests/test_example_pytest/test_example_properties_artificial.py)
+* [UnitTest Error Example](../tests/test_example_python_unittest/test_example_properties_artificial_errors.py)
+* [PyTest Error Example](../tests/test_example_pytest/test_example_properties_artificial_errors.py)
 
 ### Decorator Properties
 

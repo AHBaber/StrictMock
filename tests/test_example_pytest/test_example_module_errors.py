@@ -1,0 +1,32 @@
+import pathlib
+
+import pytest
+
+from strict_mock import Events, Expected, MockClassError, strict_mock
+
+
+def test_module_pathlib_path_raises_error():
+    expected = (
+        'StrictMock: MockPathLib Discrepancies\n'
+        'Data Length\n'
+        '    expected: 2\n'
+        '    actual  : 1\n'
+        'Mismatched     0: Expected("Path", "~").returns_mock("MockPath")\n'
+        '                      fix: Expected("Path", args: _empty, kwargs: _empty)\n'
+        'Extra          1: Expected("resolve").returns_value("users/eg/unit_test_examples")\n'
+        'Mismatched     0: Actual("Path")\n\n'
+    )
+    expected_calls = Events([
+        Expected("Path", "~").returns_mock("MockPath"),
+        Expected("resolve").returns_value("users/eg/unit_test_examples"),
+    ])
+    mock_path = strict_mock(pathlib.Path, "MockPath", events=expected_calls)
+    mock_pathlib = strict_mock(pathlib, "MockPathLib", events=expected_calls)
+
+    with pytest.raises(MockClassError) as ex:
+        _ = mock_pathlib.Path()
+    actual = str(ex.value)
+
+    assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
+    assert mock_path.assert_all_calls()
+    assert mock_pathlib.assert_all_calls()

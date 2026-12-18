@@ -1,9 +1,6 @@
 from typing import Iterable
 
-import pytest
-
-from strict_mock import (Events, Expected, MockIteratorError, expected_iter,
-                         strict_mock)
+from strict_mock import Events, Expected, expected_iter, strict_mock
 
 
 class Iterator(Iterable):
@@ -15,26 +12,6 @@ class Iterator(Iterable):
 
     def __next__(self):
         raise Exception("Iterator.__next__() should have been overridden by the mock")
-
-
-def test_iterator_no_expected_raises_error():
-    expected = (
-        'StrictMock: NoExpected Discrepancies\n'
-        'Data Length\n'
-        '    expected: 0\n'
-        '    actual  : 1\n'
-        'Extra          0: Actual("__next__")\n'
-        '                      fix: Expected("__next__")\n\n'
-    )
-    expected_calls = Events([])
-    mock = strict_mock(Iterator, "NoExpected", expected_calls)
-    with pytest.raises(MockIteratorError) as ex:
-        for n in mock:
-            pass
-    actual = str(ex.value)
-
-    assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
-    assert mock.assert_all_calls()
 
 
 def test_iterator_for_loop_returns_expected_values():

@@ -10,12 +10,14 @@ def test_i_value_equal_equal_raises_error():
     with pytest.raises(NotImplementedError) as ex:
         _ = IValueEqual() == "place holder"
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
 def test_i_value_equal_repr_returns_expected_value():
     expected = "IValueEqual(...)"
     actual = repr(IValueEqual())
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -50,16 +52,19 @@ class VESimple(IValueEqual):
 def test_i_value_equal_equal_returns_true():
     expected = True
     actual = VESimple(1, False, "s") == NotSupported(1, False, "s")
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
 def test_i_value_equal_not_equal_returns_true():
     expected = True
     actual = VESimple(1, False, "s") != NotSupported(1, True, "s")
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
 def test_i_value_equal_str_returns_expected_value():
     expected = 'VESimple(1, False, "s")'
     actual = repr(VESimple(1, False, "s"))
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"

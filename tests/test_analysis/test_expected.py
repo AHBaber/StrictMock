@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Callable, Optional, Type
 
 import pytest
 
@@ -55,12 +55,15 @@ def test_expected_as_str_returns_expected_value(expected, value):
 ])
 def test_expected_eq_returns_expected_value(expected, left, right):
     actual = left == right
-    assert actual == expected, f"\nleft : {left}\nright: {right}"
+
+    assert actual == expected, f"\nleft    : {left}\nright   : {right}\nexpected: {expected}\nactual  : {actual}"
 
 
 def test_expected_get_return_value_returns_none():
+    expected = None
     actual = Expected("m")._get_return_value()
-    assert actual is None
+
+    assert actual is expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
 def test_expected_get_return_value_returns_expected_value():
@@ -80,20 +83,28 @@ def test_expected_get_return_value_raises_error():
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
-def test_expected_get_return_value_stop_iteration_raises_error():
+@pytest.mark.parametrize("expected_error, e", [
+    (StopIteration, Expected("__next__").stop_iteration()),
+    (StopAsyncIteration, Expected("__anext__").stop_async_iteration()),
+])
+def test_expected_get_return_value_stop_iteration_raises_error(expected_error: Type[Exception], e: Expected):
     expected = ""
-    e = Expected("__next__").stop_iteration()
-    with pytest.raises(StopIteration) as ex:
+
+    with pytest.raises(expected_error) as ex:
         e._get_return_value()
     actual = str(ex.value)
 
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
-def test_expected_get_return_value_stop_iteration_incorrect_method_raises_error():
-    expected = '.stop_iteration() may only be used with "__next__", not "oops"'
+@pytest.mark.parametrize("expected, stop", [
+    ('.stop_iteration() may only be used with "__next__", not "oops"', Expected.stop_iteration),
+    ('.stop_async_iteration() may only be used with "__anext__", not "oops"', Expected.stop_async_iteration),
+])
+def test_expected_get_return_value_stop_iteration_incorrect_method_raises_error(
+        expected: str, stop: Callable[[Expected], Expected]):
     with pytest.raises(MockCreationError) as ex:
-        Expected("oops").stop_iteration()
+        stop(Expected("oops"))
     actual = str(ex.value)
 
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
@@ -175,6 +186,7 @@ def test_expected_return_self_type_ignore():
 ])
 def test_expected_get_mock_name_returns_expected_value(expected: Optional[str], e: Expected):
     actual = e._get_mock_name()
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
@@ -187,19 +199,22 @@ def test_expected_get_mock_name_returns_expected_value(expected: Optional[str], 
 ])
 def test_expected_report_mock_fix_returns_expected_value(expected: Optional[str], e: Expected, mock_name: str):
     actual = e._report_mock_fix(mock_name)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
 def test_error_expected_compare_actual_returns_true():
     expected = True
     actual = ErrorExpected("matching", "").compare_actual(Actual("matching"))
-    assert actual == expected, f"\nexpected: {expected}\nactual: {actual}"
+
+    assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
 def test_error_expected_report_returns_basic_text():
     expected = "Error in Expected: Something Went wrong\n    fix: useful instructions"
     actual = ErrorExpected("Something Went wrong", "useful instructions").report()
-    assert actual == expected, f"\nexpected: {expected}\nactual: {actual}"
+
+    assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
 
 
 def test_error_expected_report_expected_returns_expected_value():
@@ -210,4 +225,5 @@ def test_error_expected_report_expected_returns_expected_value():
     )
     e = Expected("method", a=5, b=12)
     actual = ErrorExpected("E when async was needed", "AsyncGroup(Expected(...))", e).report()
-    assert actual == expected, f"\nexpected: {expected}\nactual: {actual}"
+
+    assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"

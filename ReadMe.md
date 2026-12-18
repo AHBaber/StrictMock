@@ -6,10 +6,7 @@ pip install StrictMock
 
 ## Supported Versions
 
-Python 3.11 unittest
-Python 3.12 unittest
-Python 3.13 unittest
-Python 3.14 unittest
+Python unittest 3.11 - 3.15
 
 Pytest 8.4.2 or greater
 
@@ -139,7 +136,10 @@ Removed requirement for pytest
 
 Verified support for 3.11 - 3.14
 
-
 ### 0.6.6
 
 Added support for dependent async library
+
+### 0.7.0
+
+Added support for Python 3.15

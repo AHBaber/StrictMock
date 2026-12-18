@@ -91,6 +91,8 @@ Example:
 
 * [UnitTest Example](../tests/test_example_python_unittest/test_example_i_value_equal.py)
 * [PyTest Example](../tests/test_example_pytest/test_example_i_value_equal.py)
+* [UnitTest Error Example](../tests/test_example_python_unittest/test_example_i_value_equal_errors.py)
+* [PyTest Error Example](../tests/test_example_pytest/test_example_i_value_equal_errors.py)
 
 ### ImportedTypes
 
@@ -116,3 +118,5 @@ Example:
 
 * [UnitTest Example](../tests/test_example_python_unittest/test_example_context_manager.py)
 * [PyTest Example](../tests/test_example_pytest/test_example_context_manager.py)
+* [UnitTest Error Example](../tests/test_example_python_unittest/test_example_context_manager_errors.py)
+* [PyTest Error Example](../tests/test_example_pytest/test_example_context_manager_errors.py)

@@ -71,4 +71,5 @@ def test_type_ignore(ti, params):
     ])
     mock = strict_mock(Cursor, events=expected_calls)
     mock.execute("query", params)
+
     assert mock.assert_all_calls()

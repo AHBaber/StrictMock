@@ -22,6 +22,7 @@ def test_callable_function_no_expected_raises_error():
     with pytest.raises(MockCallableError) as ex:
         mock()
     actual = ex.value.args[0]
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert mock.assert_all_calls()
 
@@ -44,6 +45,7 @@ def test_callable_function_no_expected_with_args_and_return_raises_error():
     with pytest.raises(MockCallableError) as ex:
         _ = mock(12, "ghi", False)
     actual = ex.value.args[0]
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert mock.assert_all_calls()
 
@@ -66,5 +68,6 @@ def test_callable_object_no_expected_raises_error():
     with pytest.raises(MockCallableError) as ex:
         _ = mock(a=12, b="key")
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert mock.assert_all_calls()

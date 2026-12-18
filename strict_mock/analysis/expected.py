@@ -106,6 +106,10 @@ class Expected(Actual):
     def _is_mock(self) -> bool:
         return self._returns_type in (_ReturnType.kSelf, _ReturnType.kSelfIgnore)
 
+    def _has_return(self) -> bool:
+        # an explicit returns_value(None) counts, as does raises_error() since no value is ever bound
+        return self._returns_type != _ReturnType.kNone or self._error is not None
+
     def _get_mock_name(self) -> Optional[str]:
         if self._returns_type in (_ReturnType.kSelf, _ReturnType.kSelfIgnore):
             return self._return_value

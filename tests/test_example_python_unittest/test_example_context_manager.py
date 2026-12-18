@@ -1,35 +1,11 @@
 import unittest
 
-from strict_mock import (Events, Expected, MockContextManagerError, TypeIgnore,
-                         ValueIgnore, strict_mock)
+from strict_mock import Events, Expected, TypeIgnore, ValueIgnore, strict_mock
 
 from ..fakes import Connection, Cursor, SimpleDao
 
 
 class TestExampleContextManager(unittest.TestCase):
-    def test_context_manager_no_expected_raises_error(self):
-        # when you first create the mock, if you don't have the expected_calls
-        # filled out, then you will get errors
-        # the lack of proper expected values will cause the mock to
-        # raise an error as soon as the context manager is called
-        expected = (
-            'StrictMock: NoExpected Discrepancies\n'
-            'Data Length\n'
-            '    expected: 0\n'
-            '    actual  : 1\n'
-            'Extra          0: Actual("__enter__")\n'
-            '                      fix: Expected("__enter__")\n\n'
-        )
-
-        expected_calls = Events([])
-        mock = strict_mock(Connection, "NoExpected", expected_calls)
-        with self.assertRaises(MockContextManagerError) as ex:
-            with mock:
-                pass
-        actual = str(ex.exception)
-        self.assertEqual(expected, actual, f"\nexpected: {expected}\nactual  : {actual}")
-        mock.assert_all_calls()
-
     def test_context_manager_returns_expected_values(self):
         # a context manager that runs with no errors will have a matching
         # __enter__ and __exit__
@@ -59,6 +35,7 @@ class TestExampleContextManager(unittest.TestCase):
             with mock:
                 raise ValueError("invaluable")
         actual = str(ex.exception)
+
         assert expected == actual, f"\nexpected: {expected}\nactual  : {actual}"
         mock.assert_all_calls()
 

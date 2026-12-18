@@ -71,6 +71,7 @@ def test_dunder_type_conversion_returns_expected_value(dunder, lam, expected, is
     spec = FakeMock if is_obj else Implements
     mock = _create_mock(spec, "", expected_calls)
     actual = lam(mock)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert mock._events._assert_all_calls(mock)
 
@@ -92,6 +93,7 @@ def test_dunder_type_conversion_raises_error(dunder, lam, r_type, is_obj):
     with pytest.raises(MockCreationError) as ex:
         lam(mock)
     actual = str(ex.value)
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert mock._events._assert_all_calls(mock)
 
@@ -111,5 +113,6 @@ def test_dunder_format_returns_expected_value(lam):
     ]
     mock = _create_mock(FakeMock, "FormattedMock", expected_calls)
     actual = f"{mock:*>3}"
+
     assert actual == expected, f"\nexpected: {expected}\nactual  : {actual}"
     assert mock._events._assert_all_calls(mock)
